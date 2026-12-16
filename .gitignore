@@ -1,0 +1,30 @@
+# Visual Studio / Rider
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Сборка
+[Bb]in/
+[Oo]bj/
+*.dll
+*.pdb
+*.exe
+*.deps.json
+*.runtimeconfig.json
+
+# Данные приложения
+*.db
+*.db-shm
+*.db-wal
+_selfcheck_data/
+_smoketest_data/
+
+# Временное и служебное
+*.log
+startup-error.txt
+_probe/
+_smoke*/
+pull-requests/

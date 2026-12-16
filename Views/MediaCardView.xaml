@@ -1,0 +1,244 @@
+<UserControl x:Class="MediatekaKinoteatr.Views.MediaCardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MediatekaKinoteatr.ViewModels"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MediaCardViewModel}">
+    <StackPanel>
+
+        <!-- Верхняя панель -->
+        <Grid Margin="0,0,0,18">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource GhostButton}" Command="{Binding BackCommand}" Padding="8,6" Margin="0,0,10,0"
+                        ToolTip="Назад в каталог">
+                    <Path Data="{StaticResource BackGeometry}" Stroke="{StaticResource TextMutedBrush}"
+                          StrokeThickness="2" Width="10" Height="16" Stretch="Uniform" />
+                </Button>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource H1}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource AccentButton}" Margin="0,0,10,0" />
+                <Button Content="Удалить" Command="{Binding DeleteCommand}" Style="{StaticResource BaseButton}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Background="{StaticResource SuccessBrush}" CornerRadius="10" Padding="14,8" Margin="0,0,0,14"
+                Visibility="{Binding SaveMessage, Converter={StaticResource StringToVis}}">
+            <TextBlock Text="{Binding SaveMessage}" Foreground="#FF0F2A17" FontWeight="SemiBold" />
+        </Border>
+
+        <!-- Основа: постер + поля -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Постер -->
+            <StackPanel Grid.Column="0" Margin="0,0,26,0">
+                <Border CornerRadius="16" ClipToBounds="True" Background="{StaticResource SurfaceAltBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <Image Source="{Binding EditableItem.PosterFile, Converter={StaticResource Poster}}"
+                           Stretch="UniformToFill" Height="420" />
+                </Border>
+
+                <!-- Оценка 1–10 -->
+                <TextBlock Text="МОЯ ОЦЕНКА" Style="{StaticResource Label}" Margin="0,18,0,8" />
+                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="12" Padding="14,12"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="{Binding EditableItem.Rating}" FontSize="34" FontWeight="Bold"
+                                   Foreground="{StaticResource GoldBrush}" HorizontalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,8">
+                            <Button Content="1" Command="{Binding SetRatingCommand}" CommandParameter="1" Style="{StaticResource RatingButton}" />
+                            <Button Content="2" Command="{Binding SetRatingCommand}" CommandParameter="2" Style="{StaticResource RatingButton}" />
+                            <Button Content="3" Command="{Binding SetRatingCommand}" CommandParameter="3" Style="{StaticResource RatingButton}" />
+                            <Button Content="4" Command="{Binding SetRatingCommand}" CommandParameter="4" Style="{StaticResource RatingButton}" />
+                            <Button Content="5" Command="{Binding SetRatingCommand}" CommandParameter="5" Style="{StaticResource RatingButton}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="6" Command="{Binding SetRatingCommand}" CommandParameter="6" Style="{StaticResource RatingButton}" />
+                            <Button Content="7" Command="{Binding SetRatingCommand}" CommandParameter="7" Style="{StaticResource RatingButton}" />
+                            <Button Content="8" Command="{Binding SetRatingCommand}" CommandParameter="8" Style="{StaticResource RatingButton}" />
+                            <Button Content="9" Command="{Binding SetRatingCommand}" CommandParameter="9" Style="{StaticResource RatingButton}" />
+                            <Button Content="10" Command="{Binding SetRatingCommand}" CommandParameter="10" Style="{StaticResource RatingButton}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Статус -->
+                <TextBlock Text="СТАТУС ПРОСМОТРА" Style="{StaticResource Label}" Margin="0,18,0,8" />
+                <StackPanel>
+                    <Button Content="Хочу посмотреть" Command="{Binding SetStatusCommand}" CommandParameter="WantToWatch"
+                            Style="{StaticResource StatusButton}" Tag="WantToWatch" />
+                    <Button Content="Смотрю" Command="{Binding SetStatusCommand}" CommandParameter="Watching"
+                            Style="{StaticResource StatusButton}" Tag="Watching" />
+                    <Button Content="Просмотрено" Command="{Binding SetStatusCommand}" CommandParameter="Watched"
+                            Style="{StaticResource StatusButton}" Tag="Watched" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Поля -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,14">
+                            <TextBlock Text="НАЗВАНИЕ" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Title, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,0,14">
+                            <TextBlock Text="ОРИГИНАЛЬНОЕ НАЗВАНИЕ" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.OriginalTitle, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,14">
+                            <TextBlock Text="ГОД ВЫПУСКА" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Year, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,12,14">
+                            <TextBlock Text="ДЛИТЕЛЬНОСТЬ, МИН" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Duration, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="0,0,0,14">
+                            <TextBlock Text="ТИП" Style="{StaticResource Label}" />
+                            <ComboBox Style="{StaticResource DarkCombo}" SelectedValue="{Binding EditableItem.Kind}"
+                                      SelectedValuePath="Tag">
+                                <ComboBoxItem Content="Фильм" Tag="Film" />
+                                <ComboBoxItem Content="Сериал" Tag="Series" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,14">
+                            <TextBlock Text="ЖАНР" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Genre, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,0,14">
+                            <TextBlock Text="РЕЖИССЁР" Style="{StaticResource Label}" />
+                            <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Director, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="В РОЛЯХ" Style="{StaticResource Label}" />
+                        <TextBox Style="{StaticResource FormBox}" Text="{Binding EditableItem.Cast, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="КРАТКОЕ ОПИСАНИЕ" Style="{StaticResource Label}" />
+                        <TextBox Style="{StaticResource FormBox}" Height="96" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top"
+                                 Text="{Binding EditableItem.Description, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <CheckBox Content="В избранном" IsChecked="{Binding EditableItem.IsFavorite}"
+                              Foreground="{StaticResource TextBrush}" FontSize="13" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Сериал: сезоны и серии -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,22,0,0"
+                Visibility="{Binding HasSeriesBlock, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <Grid Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Сезоны и серии" Style="{StaticResource H2}" />
+                        <TextBlock Text="{Binding SeriesProgressText}" Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Button Content="+ Сезон" Command="{Binding AddSeasonCommand}" Style="{StaticResource BaseButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" />
+                </Grid>
+
+                <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding SeriesProgressPercent, Mode=OneWay}"
+                             Foreground="{StaticResource AccentBrush}" Background="{StaticResource SurfaceAltBrush}"
+                             BorderThickness="0" Margin="0,0,0,16" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="270" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Список сезонов -->
+                    <ScrollViewer Grid.Column="0" MaxHeight="380" VerticalScrollBarVisibility="Auto" Margin="0,0,18,0">
+                        <ListBox ItemsSource="{Binding Seasons}" SelectedItem="{Binding SelectedSeason}"
+                                 Background="Transparent" BorderThickness="0"
+                                 Foreground="{StaticResource TextBrush}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="10,8" CornerRadius="10" Margin="0,0,0,4"
+                                            Background="{StaticResource SurfaceAltBrush}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Header}" Foreground="{StaticResource TextBrush}"
+                                                       FontSize="13" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Progress}" Style="{StaticResource Caption}" FontSize="11" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+
+                    <!-- Серии выбранного сезона -->
+                    <Border Grid.Column="1" Background="{StaticResource SurfaceAltBrush}" CornerRadius="12" Padding="14"
+                            Visibility="{Binding SelectedSeason, Converter={StaticResource NotNullToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding SelectedSeason.Header}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,10" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Button Content="+ Серия" Command="{Binding SelectedSeason.AddEpisodeCommand}"
+                                        Style="{StaticResource BaseButton}" Margin="0,0,8,0" Padding="12,6" FontSize="12" />
+                                <Button Content="Отметить сезон" Command="{Binding SelectedSeason.MarkAllCommand}"
+                                        Style="{StaticResource BaseButton}" Margin="0,0,8,0" Padding="12,6" FontSize="12" />
+                                <Button Content="Сбросить" Command="{Binding SelectedSeason.UnmarkAllCommand}"
+                                        Style="{StaticResource BaseButton}" Margin="0,0,8,0" Padding="12,6" FontSize="12" />
+                                <Button Content="Удалить сезон" Command="{Binding SelectedSeason.DeleteSeasonCommand}"
+                                        Style="{StaticResource BaseButton}" Padding="12,6" FontSize="12"
+                                        Foreground="{StaticResource DangerBrush}" />
+                            </StackPanel>
+
+                            <ItemsControl ItemsSource="{Binding SelectedSeason.Episodes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsWatched}" Margin="0,3">
+                                            <CheckBox.Content>
+                                                <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextBrush}"
+                                                           FontSize="13" />
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

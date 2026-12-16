@@ -1,0 +1,30 @@
+<Application x:Class="MediatekaKinoteatr.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MediatekaKinoteatr.ViewModels"
+             xmlns:views="clr-namespace:MediatekaKinoteatr.Views">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Сопоставление ViewModel → View для ContentControl -->
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomeView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CatalogPageViewModel}">
+                <views:CatalogView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MediaCardViewModel}">
+                <views:MediaCardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CsvImportViewModel}">
+                <views:ImportView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+                <views:AboutView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

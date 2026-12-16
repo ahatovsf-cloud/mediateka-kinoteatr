@@ -1,0 +1,130 @@
+<UserControl x:Class="MediatekaKinoteatr.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MediatekaKinoteatr.ViewModels"
+             xmlns:views="clr-namespace:MediatekaKinoteatr.Views"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:HomeViewModel}">
+    <StackPanel>
+        <!-- Приветствие -->
+        <TextBlock Text="{Binding Greeting}" Margin="0,0,0,6" Style="{StaticResource Caption}" FontSize="13" />
+        <TextBlock Text="Домашняя медиатека" Style="{StaticResource H1}" />
+
+        <Border Background="{StaticResource DangerBrush}" CornerRadius="10" Padding="14,10" Margin="0,14,0,0"
+                Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVis}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="White" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Статистика -->
+        <UniformGrid Columns="5" Margin="0,22,0,0">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="ВСЕГО" Style="{StaticResource Label}" />
+                    <TextBlock Text="{Binding Stats.Total}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}" />
+                    <TextBlock Style="{StaticResource Caption}" FontSize="11">
+                        <Run Text="фильмов:" /><Run Text="{Binding Stats.Films, Mode=OneWay}" /><Run Text=" · сериалов:" /><Run Text="{Binding Stats.Series, Mode=OneWay}" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="ПРОСМОТРЕНО" Style="{StaticResource Label}" />
+                    <TextBlock Text="{Binding Stats.Watched}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" />
+                    <TextBlock Text="уже посмотрели" Style="{StaticResource Caption}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="СМОТРЮ" Style="{StaticResource Label}" />
+                    <TextBlock Text="{Binding Stats.Watching}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    <TextBlock Text="в процессе" Style="{StaticResource Caption}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="СРЕДНЯЯ ОЦЕНКА" Style="{StaticResource Label}" />
+                    <TextBlock Text="{Binding Stats.AverageRatingDisplay}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" />
+                    <TextBlock Text="по личным оценкам" Style="{StaticResource Caption}" FontSize="11" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="СЕРИИ" Style="{StaticResource Label}" />
+                    <TextBlock FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}">
+                        <Run Text="{Binding Stats.EpisodesWatched, Mode=OneWay}" /><Run Text="/" /><Run Text="{Binding Stats.EpisodesTotal, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Text="отмечено серий" Style="{StaticResource Caption}" FontSize="11" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Продолжить просмотр -->
+        <Grid Margin="0,28,0,12">
+            <TextBlock Text="Продолжить просмотр" Style="{StaticResource H2}" />
+            <Button Content="Все, что смотрю →" Command="{Binding OpenWatchingCommand}"
+                    Style="{StaticResource GhostButton}" HorizontalAlignment="Right" FontSize="12" />
+        </Grid>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="0,0,0,8">
+            <ItemsControl ItemsSource="{Binding ContinueWatching}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:MediaTile Margin="0,0,14,0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Добавлено недавно -->
+        <TextBlock Text="Добавлено недавно" Style="{StaticResource H2}" Margin="0,28,0,12" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="0,0,0,8">
+            <ItemsControl ItemsSource="{Binding RecentlyAdded}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:MediaTile Margin="0,0,14,0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Высокие оценки -->
+        <TextBlock Text="Высокие оценки" Style="{StaticResource H2}" Margin="0,28,0,12" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Padding="0,0,0,8">
+            <ItemsControl ItemsSource="{Binding TopRated}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:MediaTile Margin="0,0,14,0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Пустая коллекция -->
+        <Border Style="{StaticResource CardBorder}" Margin="0,26,0,0" Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
+            <StackPanel HorizontalAlignment="Center" Margin="0,26">
+                <TextBlock Text="Коллекция пока пуста" Style="{StaticResource H2}" HorizontalAlignment="Center" />
+                <TextBlock Text="Добавьте первые фильмы вручную или импортируйте список из CSV-файла."
+                           Style="{StaticResource Caption}" Margin="0,8,0,16" HorizontalAlignment="Center" />
+                <Button Content="Перейти в каталог" Command="{Binding OpenCatalogCommand}"
+                        Style="{StaticResource AccentButton}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

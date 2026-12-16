@@ -1,0 +1,69 @@
+<UserControl x:Class="MediatekaKinoteatr.Views.MediaTile"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MediatekaKinoteatr.ViewModels"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:MediaTileViewModel}"
+             Width="200">
+    <Border Background="{StaticResource SurfaceBrush}" CornerRadius="14" ClipToBounds="True"
+            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <!-- Постер -->
+            <Grid Height="284" Cursor="Hand" MouseLeftButtonUp="OnTileClick">
+                <Border CornerRadius="14,14,0,0" ClipToBounds="True" Background="{StaticResource SurfaceAltBrush}">
+                    <Image Source="{Binding PosterFile, Converter={StaticResource Poster}}" Stretch="UniformToFill" />
+                </Border>
+
+                <Border VerticalAlignment="Bottom" Height="130" Background="{StaticResource PosterFadeBrush}" IsHitTestVisible="False" />
+
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" CornerRadius="8"
+                        Padding="8,4" Background="#CC121418" IsHitTestVisible="False">
+                    <TextBlock Text="{Binding StatusKey, Converter={StaticResource StatusText}}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Foreground="{Binding StatusKey, Converter={StaticResource StatusColor}}" />
+                </Border>
+
+                <Button Command="{Binding ToggleFavoriteCommand}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="6" Width="30" Height="30" BorderThickness="0" Cursor="Hand" ToolTip="В избранное">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bg" CornerRadius="15" Background="#99121418">
+                                <Path Data="{StaticResource HeartGeometry}" Stretch="Uniform" Width="14" Height="14"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Fill="{Binding IsFavoriteKey, Converter={StaticResource StatusColor}}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bg" Property="Background" Value="{StaticResource AccentBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,8"
+                        CornerRadius="8" Padding="7,3" Background="#CC121418" IsHitTestVisible="False">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource StarGeometry}" Stretch="Uniform" Width="10" Height="10"
+                              Fill="{StaticResource GoldBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding RatingDisplay}" Margin="5,0,0,0" FontSize="11"
+                                   FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Описание -->
+            <StackPanel Margin="12,10,12,10">
+                <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextBrush}" FontSize="14"
+                           FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding OriginalTitle}" />
+                <TextBlock Text="{Binding MetaLine}" Style="{StaticResource Caption}" Margin="0,3,0,0" />
+                <TextBlock Text="{Binding ProgressDisplay}" FontSize="11" Foreground="{StaticResource TextDimBrush}"
+                           Margin="0,2,0,6" TextTrimming="CharacterEllipsis" />
+                <Button Content="Открыть карточку" Command="{Binding OpenCommand}"
+                        Style="{StaticResource GhostButton}" Padding="0,2" HorizontalAlignment="Left" FontSize="11" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
